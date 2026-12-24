@@ -20,7 +20,10 @@ app.get('/api/health', async (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 const authRoutes = require('../routes/authRoutes');
+const catalogRoutes = require('../routes/catalogRoutes');
+
 app.use('/api/auth', authRoutes);
+app.use('/api/catalog', catalogRoutes);
 app.listen(PORT, () => {
     console.log(`Server berjalan di http://localhost:${PORT}`);
 });
