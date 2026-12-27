@@ -169,6 +169,8 @@ const call = async (method, path, token, body) => {
     check('hapus kategori setelah bebas (200)', r.status === 200);
     r = await call('DELETE', '/stores/' + store1, A);
     check('hapus toko setelah bebas (200)', r.status === 200);
+    await call('DELETE', '/stores/' + store2, B);
+    await call('DELETE', '/categories/' + catB, B);
 
     console.log('== Refresh token & logout');
     r = await call('POST', '/auth/refresh', null, { refreshToken: refreshA });
